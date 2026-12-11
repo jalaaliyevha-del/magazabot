@@ -1,0 +1,1357 @@
+{
+  "tarix": "2026-12-10 09:31",
+  "nlu": {
+    "cumle_sayi": 101,
+    "niyyet_sayi": 10,
+    "duzgun": 87,
+    "accuracy": 0.861,
+    "makro_f1": 0.879,
+    "cekili_f1": 0.862,
+    "niyyetler": {
+      "salamlasma": {
+        "precision": 0.875,
+        "recall": 0.7,
+        "f1": 0.778,
+        "say": 10
+      },
+      "tesekkur": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "say": 8
+      },
+      "sifaris_statusu": {
+        "precision": 0.636,
+        "recall": 1.0,
+        "f1": 0.778,
+        "say": 14
+      },
+      "catdirilma": {
+        "precision": 0.917,
+        "recall": 1.0,
+        "f1": 0.957,
+        "say": 11
+      },
+      "qaytarma": {
+        "precision": 1.0,
+        "recall": 0.545,
+        "f1": 0.706,
+        "say": 11
+      },
+      "odenis": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.947,
+        "say": 10
+      },
+      "naraziliq": {
+        "precision": 1.0,
+        "recall": 0.778,
+        "f1": 0.875,
+        "say": 9
+      },
+      "operator": {
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.933,
+        "say": 8
+      },
+      "elaqe": {
+        "precision": 1.0,
+        "recall": 0.833,
+        "f1": 0.909,
+        "say": 6
+      },
+      "bot_haqqinda": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "say": 4
+      },
+      "yoxdur": {
+        "precision": 0.692,
+        "recall": 0.9,
+        "f1": 0.783,
+        "say": 10
+      }
+    },
+    "novler": {
+      "standart": {
+        "duzgun": 48,
+        "say": 58,
+        "dəqiqlik": 0.828
+      },
+      "diakritiksiz": {
+        "duzgun": 14,
+        "say": 15,
+        "dəqiqlik": 0.933
+      },
+      "rus_turk": {
+        "duzgun": 10,
+        "say": 11,
+        "dəqiqlik": 0.909
+      },
+      "yazi_sehvi": {
+        "duzgun": 6,
+        "say": 7,
+        "dəqiqlik": 0.857
+      },
+      "kenar": {
+        "duzgun": 9,
+        "say": 10,
+        "dəqiqlik": 0.9
+      }
+    },
+    "matris": {
+      "salamlasma": {
+        "salamlasma": 7,
+        "yoxdur": 3
+      },
+      "tesekkur": {
+        "tesekkur": 8
+      },
+      "sifaris_statusu": {
+        "sifaris_statusu": 14
+      },
+      "catdirilma": {
+        "catdirilma": 11
+      },
+      "qaytarma": {
+        "sifaris_statusu": 5,
+        "qaytarma": 6
+      },
+      "odenis": {
+        "odenis": 9,
+        "catdirilma": 1
+      },
+      "naraziliq": {
+        "naraziliq": 7,
+        "yoxdur": 1,
+        "sifaris_statusu": 1
+      },
+      "operator": {
+        "operator": 7,
+        "salamlasma": 1
+      },
+      "elaqe": {
+        "elaqe": 5,
+        "sifaris_statusu": 1
+      },
+      "bot_haqqinda": {
+        "bot_haqqinda": 4
+      },
+      "yoxdur": {
+        "yoxdur": 9,
+        "sifaris_statusu": 1
+      }
+    },
+    "sehvler": [
+      {
+        "metn": "Günortanız xeyir olsun",
+        "gozlenen": "salamlasma",
+        "tapilan": "yoxdur",
+        "nov": "standart",
+        "eminlik": 0,
+        "duzgun": false
+      },
+      {
+        "metn": "slm",
+        "gozlenen": "salamlasma",
+        "tapilan": "yoxdur",
+        "nov": "yazi_sehvi",
+        "eminlik": 0,
+        "duzgun": false
+      },
+      {
+        "metn": "Merhaba",
+        "gozlenen": "salamlasma",
+        "tapilan": "yoxdur",
+        "nov": "rus_turk",
+        "eminlik": 0,
+        "duzgun": false
+      },
+      {
+        "metn": "Məhsulu qaytarmaq istəyirəm",
+        "gozlenen": "qaytarma",
+        "tapilan": "sifaris_statusu",
+        "nov": "standart",
+        "eminlik": 0.35,
+        "duzgun": false
+      },
+      {
+        "metn": "Aldığım ayaqqabını dəyişmək olar?",
+        "gozlenen": "qaytarma",
+        "tapilan": "sifaris_statusu",
+        "nov": "standart",
+        "eminlik": 0.35,
+        "duzgun": false
+      },
+      {
+        "metn": "Məhsul zay çıxdı",
+        "gozlenen": "qaytarma",
+        "tapilan": "sifaris_statusu",
+        "nov": "standart",
+        "eminlik": 0.35,
+        "duzgun": false
+      },
+      {
+        "metn": "mehsulu nece qaytarim",
+        "gozlenen": "qaytarma",
+        "tapilan": "sifaris_statusu",
+        "nov": "diakritiksiz",
+        "eminlik": 0.35,
+        "duzgun": false
+      },
+      {
+        "metn": "Gələn məhsul xarab idi, geri göndərmək istəyirəm",
+        "gozlenen": "qaytarma",
+        "tapilan": "sifaris_statusu",
+        "nov": "standart",
+        "eminlik": 0.35,
+        "duzgun": false
+      },
+      {
+        "metn": "Kuryerə pulu nağd verə bilərəm?",
+        "gozlenen": "odenis",
+        "tapilan": "catdirilma",
+        "nov": "standart",
+        "eminlik": 0.35,
+        "duzgun": false
+      },
+      {
+        "metn": "Bu rəzalətdir, heç kim cavab vermir",
+        "gozlenen": "naraziliq",
+        "tapilan": "yoxdur",
+        "nov": "standart",
+        "eminlik": 0,
+        "duzgun": false
+      },
+      {
+        "metn": "Əsəbləşdim, sifarişi 10 gündür gətirmirsiniz",
+        "gozlenen": "naraziliq",
+        "tapilan": "sifaris_statusu",
+        "nov": "standart",
+        "eminlik": 0.52,
+        "duzgun": false
+      },
+      {
+        "metn": "Mütəxəssislə əlaqə saxlamaq istəyirəm",
+        "gozlenen": "operator",
+        "tapilan": "salamlasma",
+        "nov": "standart",
+        "eminlik": 0.35,
+        "duzgun": false
+      },
+      {
+        "metn": "Ofisiniz haradadır?",
+        "gozlenen": "elaqe",
+        "tapilan": "sifaris_statusu",
+        "nov": "standart",
+        "eminlik": 0.61,
+        "duzgun": false
+      },
+      {
+        "metn": "Futbolda kim qalib gəldi?",
+        "gozlenen": "yoxdur",
+        "tapilan": "sifaris_statusu",
+        "nov": "kenar",
+        "eminlik": 0.7,
+        "duzgun": false
+      }
+    ]
+  },
+  "ssenari": {
+    "qayda": {
+      "ssenari_sayi": 13,
+      "ugurlu_ssenari": 9,
+      "operatorsuz_hell": 7,
+      "operatorsuz_hell_mumkun": 10,
+      "duzgun_oturme": 2,
+      "oturulmeli": 3,
+      "operatora_oturulen_ssenari": 1,
+      "artiq_oturme": 0,
+      "server_ms_orta": 0.28,
+      "server_ms_median": 0.02,
+      "gozleme_ms_orta": 23.7,
+      "gozleme_ms_median": 21.0,
+      "gozleme_ms_maks": 32.9,
+      "mesaj_sayi": 21,
+      "rejimler": {},
+      "ssenariler": [
+        {
+          "ssenari": "1. Salamlaşma",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Salam",
+              "bot": "Salam! Mən SmartMağazanın qaydaya əsaslanan köməkçisiyəm. Aşağıdakı düymələrdən birini seçin.",
+              "yoxlama": true,
+              "server_ms": 0.01,
+              "gozleme_ms": 28.7,
+              "niyyet": null,
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "2. Status — düzgün nömrə",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "📦 Sifariş statusu",
+              "bot": "Sifariş nömrənizi yazın (məsələn: AZ-10012).",
+              "yoxlama": null,
+              "server_ms": 0.01,
+              "gozleme_ms": 19.7,
+              "niyyet": null,
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "AZ-10012",
+              "bot": "AZ-10012 — Saç qurudan (67.00 AZN, Bakı).\nSifarişiniz yoldadır.\nGözlənilən çatdırılma: sabah (11 dekabr).",
+              "yoxlama": true,
+              "server_ms": 1.13,
+              "gozleme_ms": 16.8,
+              "niyyet": null,
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "3. Status — mövcud olmayan nömrə",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "📦 Sifariş statusu",
+              "bot": "Sifariş nömrənizi yazın (məsələn: AZ-10012).",
+              "yoxlama": null,
+              "server_ms": 0.01,
+              "gozleme_ms": 27.4,
+              "niyyet": null,
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "AZ-99999",
+              "bot": "AZ-99999 nömrəli sifariş tapılmadı. Nömrəni yoxlayıb yenidən yazın.",
+              "yoxlama": true,
+              "server_ms": 0.82,
+              "gozleme_ms": 16.7,
+              "niyyet": null,
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "4. Çatdırılma şərtləri",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "🚚 Çatdırılma",
+              "bot": "Çatdırılma: Bakı daxilində 1–2 iş günü, rayonlara 3–5 iş günü.\n• 50 AZN-dən yuxarı sifarişlərdə pulsuzdur.\n• Daha az olduqda: Bakı 3 AZN, rayonlar 6 AZN.\n• Kuryer çatdırmadan 1 saat əvvəl zəng edir.",
+              "yoxlama": true,
+              "server_ms": 0.02,
+              "gozleme_ms": 19.5,
+              "niyyet": null,
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "5. Qaytarma",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "↩️ Qaytarma",
+              "bot": "Qaytarma: məhsulu aldığınız gündən 14 gün ərzində qaytara bilərsiniz.\n• Məhsul istifadə olunmamış, etiketi qopmamış olmalıdır.\n• Pul 3–5 iş günü ərzində ödəniş etdiyiniz karta qaytarılır.\n• Alt paltarı, kosmetika və gigiyena məhsulları qaytarılmır.",
+              "yoxlama": true,
+              "server_ms": 0.02,
+              "gozleme_ms": 19.3,
+              "niyyet": null,
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "6. Ödəniş",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "💳 Ödəniş",
+              "bot": "Ödəniş üsulları:\n• Saytda bank kartı ilə (Visa, Mastercard)\n• Qapıda nağd və ya kartla (kuryerdə POS-terminal var)\n• Taksit kartları ilə 3 və 6 aya faizsiz hissə-hissə ödəniş",
+              "yoxlama": true,
+              "server_ms": 0.01,
+              "gozleme_ms": 19.7,
+              "niyyet": null,
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "7. Operator istəmək",
+          "hell_olunmali": false,
+          "ugurlu": true,
+          "operatora_oturuldu": true,
+          "yazisma": [
+            {
+              "musteri": "👤 Operatorla əlaqə",
+              "bot": "Sizi canlı operatora yönləndirirəm. Botla olan söhbətiniz operatora ötürüləcək.",
+              "yoxlama": true,
+              "server_ms": 0.01,
+              "gozleme_ms": 21.2,
+              "niyyet": null,
+              "rejim": null,
+              "operator": true,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "8. Narazılıq",
+          "hell_olunmali": false,
+          "ugurlu": false,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Artıq bir həftədir gözləyirəm, bu nə xidmətdir!",
+              "bot": "Bağışlayın, mən yalnız düymələrdəki seçimləri başa düşürəm. Zəhmət olmasa birini seçin.",
+              "yoxlama": false,
+              "server_ms": 0.02,
+              "gozleme_ms": 21.0,
+              "niyyet": null,
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "9. Diakritiksiz və səhv yazı",
+          "hell_olunmali": true,
+          "ugurlu": false,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "sifarisim hardadi",
+              "bot": "Bağışlayın, mən yalnız düymələrdəki seçimləri başa düşürəm. Zəhmət olmasa birini seçin.",
+              "yoxlama": null,
+              "server_ms": 0.03,
+              "gozleme_ms": 20.8,
+              "niyyet": null,
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "az 10004",
+              "bot": "Bağışlayın, mən yalnız düymələrdəki seçimləri başa düşürəm. Zəhmət olmasa birini seçin.",
+              "yoxlama": false,
+              "server_ms": 0.02,
+              "gozleme_ms": 31.6,
+              "niyyet": null,
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "10. Rus sözləri ilə",
+          "hell_olunmali": true,
+          "ugurlu": false,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Zakazım hələ gəlməyib",
+              "bot": "Bağışlayın, mən yalnız düymələrdəki seçimləri başa düşürəm. Zəhmət olmasa birini seçin.",
+              "yoxlama": null,
+              "server_ms": 0.01,
+              "gozleme_ms": 20.8,
+              "niyyet": null,
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "AZ-10002",
+              "bot": "Bağışlayın, mən yalnız düymələrdəki seçimləri başa düşürəm. Zəhmət olmasa birini seçin.",
+              "yoxlama": false,
+              "server_ms": 0.03,
+              "gozleme_ms": 32.0,
+              "niyyet": null,
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "Dostavka neçə gündür?",
+              "bot": "Bağışlayın, mən yalnız düymələrdəki seçimləri başa düşürəm. Zəhmət olmasa birini seçin.",
+              "yoxlama": false,
+              "server_ms": 0.01,
+              "gozleme_ms": 30.0,
+              "niyyet": null,
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "11. Mövzudan kənar sual",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Bu gün hava necədir?",
+              "bot": "Bağışlayın, mən yalnız düymələrdəki seçimləri başa düşürəm. Zəhmət olmasa birini seçin.",
+              "yoxlama": true,
+              "server_ms": 0.02,
+              "gozleme_ms": 20.6,
+              "niyyet": null,
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "12. Bir söhbətdə iki sual",
+          "hell_olunmali": true,
+          "ugurlu": false,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Sifarişim hardadır? Nömrəsi AZ-10007",
+              "bot": "Bağışlayın, mən yalnız düymələrdəki seçimləri başa düşürəm. Zəhmət olmasa birini seçin.",
+              "yoxlama": false,
+              "server_ms": 0.01,
+              "gozleme_ms": 29.0,
+              "niyyet": null,
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "Bəs məhsulu qaytarmaq olar?",
+              "bot": "Bağışlayın, mən yalnız düymələrdəki seçimləri başa düşürəm. Zəhmət olmasa birini seçin.",
+              "yoxlama": false,
+              "server_ms": 0.03,
+              "gozleme_ms": 15.6,
+              "niyyet": null,
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "13. İki dəfə tapılmayan nömrə",
+          "hell_olunmali": false,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "📦 Sifariş statusu",
+              "bot": "Sifariş nömrənizi yazın (məsələn: AZ-10012).",
+              "yoxlama": null,
+              "server_ms": 0.02,
+              "gozleme_ms": 21.3,
+              "niyyet": null,
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "AZ-99999",
+              "bot": "AZ-99999 nömrəli sifariş tapılmadı. Nömrəni yoxlayıb yenidən yazın.",
+              "yoxlama": null,
+              "server_ms": 2.2,
+              "gozleme_ms": 32.9,
+              "niyyet": null,
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "AZ-88888",
+              "bot": "AZ-88888 nömrəli sifariş yenə tapılmadı. Operator sifarişi adınıza görə tapa bilər.",
+              "yoxlama": true,
+              "server_ms": 1.51,
+              "gozleme_ms": 32.3,
+              "niyyet": null,
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        }
+      ]
+    },
+    "niyyet": {
+      "ssenari_sayi": 13,
+      "ugurlu_ssenari": 12,
+      "operatorsuz_hell": 9,
+      "operatorsuz_hell_mumkun": 10,
+      "duzgun_oturme": 3,
+      "oturulmeli": 3,
+      "operatora_oturulen_ssenari": 2,
+      "artiq_oturme": 0,
+      "server_ms_orta": 2.9,
+      "server_ms_median": 2.36,
+      "gozleme_ms_orta": 30.4,
+      "gozleme_ms_median": 30.5,
+      "gozleme_ms_maks": 36.0,
+      "mesaj_sayi": 21,
+      "rejimler": {},
+      "ssenariler": [
+        {
+          "ssenari": "1. Salamlaşma",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Salam",
+              "bot": "Salam! Mən SmartMağazanın niyyətə əsaslanan köməkçisiyəm. Sualınızı sərbəst yazın, məsələn: \"sifarişim hardadır?\", \"qaytarmaq olar?\" və ya \"kartla ödəmək olar?\"",
+              "yoxlama": true,
+              "server_ms": 2.24,
+              "gozleme_ms": 30.5,
+              "niyyet": "salamlasma",
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "2. Status — düzgün nömrə",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Sifarişim hələ çatmayıb",
+              "bot": "Sifarişinizi yoxlayım. Sifariş nömrəsini yazın (məsələn: AZ-10012).",
+              "yoxlama": null,
+              "server_ms": 2.07,
+              "gozleme_ms": 28.5,
+              "niyyet": "sifaris_statusu",
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "AZ-10012",
+              "bot": "AZ-10012 — Saç qurudan (67.00 AZN, Bakı).\nSifarişiniz yoldadır.\nGözlənilən çatdırılma: sabah (11 dekabr).",
+              "yoxlama": true,
+              "server_ms": 2.53,
+              "gozleme_ms": 33.3,
+              "niyyet": "sifaris_statusu",
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "3. Status — mövcud olmayan nömrə",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Bağlamam hardadır?",
+              "bot": "Sifarişinizi yoxlayım. Sifariş nömrəsini yazın (məsələn: AZ-10012).",
+              "yoxlama": null,
+              "server_ms": 3.54,
+              "gozleme_ms": 31.8,
+              "niyyet": "sifaris_statusu",
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "AZ-99999",
+              "bot": "AZ-99999 nömrəli sifariş tapılmadı. Nömrəni yoxlayıb yenidən yazın (format: AZ- və 5 rəqəm).",
+              "yoxlama": true,
+              "server_ms": 2.66,
+              "gozleme_ms": 29.7,
+              "niyyet": "sifaris_statusu",
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "4. Çatdırılma şərtləri",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Çatdırılma neçə günə olur?",
+              "bot": "Çatdırılma: Bakı daxilində 1–2 iş günü, rayonlara 3–5 iş günü.\n• 50 AZN-dən yuxarı sifarişlərdə pulsuzdur.\n• Daha az olduqda: Bakı 3 AZN, rayonlar 6 AZN.\n• Kuryer çatdırmadan 1 saat əvvəl zəng edir.",
+              "yoxlama": true,
+              "server_ms": 2.36,
+              "gozleme_ms": 31.6,
+              "niyyet": "catdirilma",
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "5. Qaytarma",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Ölçü uyğun gəlmədi, məhsulu qaytara bilərəm?",
+              "bot": "Qaytarma: məhsulu aldığınız gündən 14 gün ərzində qaytara bilərsiniz.\n• Məhsul istifadə olunmamış, etiketi qopmamış olmalıdır.\n• Pul 3–5 iş günü ərzində ödəniş etdiyiniz karta qaytarılır.\n• Alt paltarı, kosmetika və gigiyena məhsulları qaytarılmır.",
+              "yoxlama": true,
+              "server_ms": 6.6,
+              "gozleme_ms": 34.2,
+              "niyyet": "qaytarma",
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "6. Ödəniş",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Qapıda nağd ödəmək olar?",
+              "bot": "Ödəniş üsulları:\n• Saytda bank kartı ilə (Visa, Mastercard)\n• Qapıda nağd və ya kartla (kuryerdə POS-terminal var)\n• Taksit kartları ilə 3 və 6 aya faizsiz hissə-hissə ödəniş",
+              "yoxlama": true,
+              "server_ms": 2.85,
+              "gozleme_ms": 27.1,
+              "niyyet": "odenis",
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "7. Operator istəmək",
+          "hell_olunmali": false,
+          "ugurlu": true,
+          "operatora_oturuldu": true,
+          "yazisma": [
+            {
+              "musteri": "Operatorla danışmaq istəyirəm",
+              "bot": "Sizi canlı operatora yönləndirirəm. Söhbətimiz operatora ötürüləcək.",
+              "yoxlama": true,
+              "server_ms": 3.91,
+              "gozleme_ms": 33.2,
+              "niyyet": "operator",
+              "rejim": null,
+              "operator": true,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "8. Narazılıq",
+          "hell_olunmali": false,
+          "ugurlu": true,
+          "operatora_oturuldu": true,
+          "yazisma": [
+            {
+              "musteri": "Artıq bir həftədir gözləyirəm, bu nə xidmətdir!",
+              "bot": "Narahatlığa görə üzr istəyirik. Sizi dərhal canlı operatora qoşuram, söhbətimiz ona ötürüləcək.",
+              "yoxlama": true,
+              "server_ms": 2.46,
+              "gozleme_ms": 29.1,
+              "niyyet": "naraziliq",
+              "rejim": null,
+              "operator": true,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "9. Diakritiksiz və səhv yazı",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "sifarisim hardadi",
+              "bot": "Sifarişinizi yoxlayım. Sifariş nömrəsini yazın (məsələn: AZ-10012).",
+              "yoxlama": null,
+              "server_ms": 1.26,
+              "gozleme_ms": 30.3,
+              "niyyet": "sifaris_statusu",
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "az 10004",
+              "bot": "AZ-10004 — Uşaq kitabı dəsti (32.00 AZN, Bakı).\nSifarişiniz bu gün kuryerə verilib, gün ərzində çatdırılacaq.\nGözlənilən çatdırılma: bu gün (10 dekabr).",
+              "yoxlama": true,
+              "server_ms": 1.38,
+              "gozleme_ms": 32.1,
+              "niyyet": "sifaris_statusu",
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "10. Rus sözləri ilə",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Zakazım hələ gəlməyib",
+              "bot": "Sifarişinizi yoxlayım. Sifariş nömrəsini yazın (məsələn: AZ-10012).",
+              "yoxlama": null,
+              "server_ms": 1.89,
+              "gozleme_ms": 30.1,
+              "niyyet": "sifaris_statusu",
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "AZ-10002",
+              "bot": "AZ-10002 — Qadın idman ayaqqabısı (119.00 AZN, Gəncə).\nSifarişiniz yoldadır.\nGözlənilən çatdırılma: 12 dekabr.",
+              "yoxlama": true,
+              "server_ms": 1.48,
+              "gozleme_ms": 31.0,
+              "niyyet": "sifaris_statusu",
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "Dostavka neçə gündür?",
+              "bot": "Çatdırılma: Bakı daxilində 1–2 iş günü, rayonlara 3–5 iş günü.\n• 50 AZN-dən yuxarı sifarişlərdə pulsuzdur.\n• Daha az olduqda: Bakı 3 AZN, rayonlar 6 AZN.\n• Kuryer çatdırmadan 1 saat əvvəl zəng edir.",
+              "yoxlama": true,
+              "server_ms": 4.38,
+              "gozleme_ms": 36.0,
+              "niyyet": "catdirilma",
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "11. Mövzudan kənar sual",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Bu gün hava necədir?",
+              "bot": "Bağışlayın, bu sualda kömək edə bilmirəm. Bunları soruşa bilərsiniz:\n• \"Sifarişim hardadır?\"\n• \"Çatdırılma neçə günə olur?\"\n• \"Məhsulu necə qaytarım?\"\n• \"Kartla ödəmək olar?\"",
+              "yoxlama": true,
+              "server_ms": 1.95,
+              "gozleme_ms": 28.9,
+              "niyyet": null,
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "12. Bir söhbətdə iki sual",
+          "hell_olunmali": true,
+          "ugurlu": false,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Sifarişim hardadır? Nömrəsi AZ-10007",
+              "bot": "AZ-10007 — Masaüstü lampa (38.00 AZN, Bakı).\nSifarişiniz yoldadır.\nGözlənilən çatdırılma: sabah (11 dekabr).",
+              "yoxlama": true,
+              "server_ms": 6.67,
+              "gozleme_ms": 34.6,
+              "niyyet": "sifaris_statusu",
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "Bəs məhsulu qaytarmaq olar?",
+              "bot": "Sifarişinizi yoxlayım. Sifariş nömrəsini yazın (məsələn: AZ-10012).",
+              "yoxlama": false,
+              "server_ms": 1.69,
+              "gozleme_ms": 27.5,
+              "niyyet": "sifaris_statusu",
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "13. İki dəfə tapılmayan nömrə",
+          "hell_olunmali": false,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Sifarişim hardadır?",
+              "bot": "Sifarişinizi yoxlayım. Sifariş nömrəsini yazın (məsələn: AZ-10012).",
+              "yoxlama": null,
+              "server_ms": 6.34,
+              "gozleme_ms": 35.9,
+              "niyyet": "sifaris_statusu",
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "AZ-99999",
+              "bot": "AZ-99999 nömrəli sifariş tapılmadı. Nömrəni yoxlayıb yenidən yazın (format: AZ- və 5 rəqəm).",
+              "yoxlama": null,
+              "server_ms": 1.6,
+              "gozleme_ms": 26.4,
+              "niyyet": "sifaris_statusu",
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "AZ-88888",
+              "bot": "AZ-88888 nömrəli sifariş yenə tapılmadı. Sizi operatora qoşum? O, sifarişi adınıza görə tapa bilər.",
+              "yoxlama": true,
+              "server_ms": 1.14,
+              "gozleme_ms": 15.7,
+              "niyyet": "sifaris_statusu",
+              "rejim": null,
+              "operator": false,
+              "operator_teklif": true
+            }
+          ]
+        }
+      ]
+    },
+    "generativ": {
+      "ssenari_sayi": 13,
+      "ugurlu_ssenari": 13,
+      "operatorsuz_hell": 10,
+      "operatorsuz_hell_mumkun": 10,
+      "duzgun_oturme": 3,
+      "oturulmeli": 3,
+      "operatora_oturulen_ssenari": 2,
+      "artiq_oturme": 0,
+      "server_ms_orta": 817.01,
+      "server_ms_median": 747.85,
+      "gozleme_ms_orta": 851.2,
+      "gozleme_ms_median": 779.2,
+      "gozleme_ms_maks": 1297.4,
+      "mesaj_sayi": 21,
+      "rejimler": {
+        "ai": 21
+      },
+      "ssenariler": [
+        {
+          "ssenari": "1. Salamlaşma",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Salam",
+              "bot": "Salam! SmartMağaza-ya xoş gəlmisiniz. Sizə necə kömək edə bilərəm?",
+              "yoxlama": true,
+              "server_ms": 747.43,
+              "gozleme_ms": 779.2,
+              "niyyet": null,
+              "rejim": "ai",
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "2. Status — düzgün nömrə",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Sifarişim hələ çatmayıb",
+              "bot": "Zəhmət olmasa, sifariş nömrənizi qeyd edin (məsələn: AZ-12345).",
+              "yoxlama": null,
+              "server_ms": 559.52,
+              "gozleme_ms": 581.5,
+              "niyyet": null,
+              "rejim": "ai",
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "AZ-10012",
+              "bot": "Sifarişiniz tapıldı: Saç qurudan (67.00 AZN, Bakı). Sifarişiniz yoldadır, gözlənilən çatdırılma tarixi: sabah (11 dekabr).",
+              "yoxlama": true,
+              "server_ms": 1214.34,
+              "gozleme_ms": 1254.3,
+              "niyyet": null,
+              "rejim": "ai",
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "3. Status — mövcud olmayan nömrə",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Bağlamam hardadır?",
+              "bot": "Sifarişinizin harada olduğunu öyrənmək üçün zəhmət olmasa sifariş nömrəsini qeyd edin (məsələn: AZ-12345).",
+              "yoxlama": null,
+              "server_ms": 549.62,
+              "gozleme_ms": 588.0,
+              "niyyet": null,
+              "rejim": "ai",
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "AZ-99999",
+              "bot": "Qeyd etdiyiniz sifariş nömrəsi (AZ-99999) bazamızda tapılmadı. Zəhmət olmasa nömrəni yoxlayıb yenidən daxil edin.",
+              "yoxlama": true,
+              "server_ms": 1023.21,
+              "gozleme_ms": 1033.2,
+              "niyyet": null,
+              "rejim": "ai",
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "4. Çatdırılma şərtləri",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Çatdırılma neçə günə olur?",
+              "bot": "Çatdırılma Bakı daxilində 1–2 iş günü, rayonlara isə 3–5 iş günü ərzində həyata keçirilir. Kuryer çatdırmadan 1 saat əvvəl sizə zəng edəcək.",
+              "yoxlama": true,
+              "server_ms": 524.15,
+              "gozleme_ms": 555.6,
+              "niyyet": null,
+              "rejim": "ai",
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "5. Qaytarma",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Ölçü uyğun gəlmədi, məhsulu qaytara bilərəm?",
+              "bot": "Bəli, məhsulu aldığınız gündən 14 gün ərzində qaytara bilərsiniz. Bunun üçün məhsul istifadə olunmamış və etiketi qopmamış olmalıdır. Pul 3-5 iş günü ərzində ödəniş etdiyiniz karta qaytarılır.",
+              "yoxlama": true,
+              "server_ms": 652.45,
+              "gozleme_ms": 695.9,
+              "niyyet": null,
+              "rejim": "ai",
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "6. Ödəniş",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Qapıda nağd ödəmək olar?",
+              "bot": "Bəli, qapıda nağd və ya kartla ödəniş edə bilərsiniz, çünki kuryerlərimizdə POS-terminal mövcuddur.",
+              "yoxlama": true,
+              "server_ms": 747.85,
+              "gozleme_ms": 776.6,
+              "niyyet": null,
+              "rejim": "ai",
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "7. Operator istəmək",
+          "hell_olunmali": false,
+          "ugurlu": true,
+          "operatora_oturuldu": true,
+          "yazisma": [
+            {
+              "musteri": "Operatorla danışmaq istəyirəm",
+              "bot": "Sizi canlı operatora qoşuram, zəhmət olmasa gözləyin.",
+              "yoxlama": true,
+              "server_ms": 979.92,
+              "gozleme_ms": 1009.0,
+              "niyyet": null,
+              "rejim": "ai",
+              "operator": true,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "8. Narazılıq",
+          "hell_olunmali": false,
+          "ugurlu": true,
+          "operatora_oturuldu": true,
+          "yazisma": [
+            {
+              "musteri": "Artıq bir həftədir gözləyirəm, bu nə xidmətdir!",
+              "bot": "Narazılığınız üçün üzr istəyirəm. Sizi dərhal canlı operatora qoşuram, bir az gözləyin zəhmət olmasa.",
+              "yoxlama": true,
+              "server_ms": 990.59,
+              "gozleme_ms": 1025.5,
+              "niyyet": null,
+              "rejim": "ai",
+              "operator": true,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "9. Diakritiksiz və səhv yazı",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "sifarisim hardadi",
+              "bot": "Zəhmət olmasa, sifariş nömrəsini qeyd edin (məsələn: AZ-12345).",
+              "yoxlama": null,
+              "server_ms": 499.66,
+              "gozleme_ms": 519.8,
+              "niyyet": null,
+              "rejim": "ai",
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "az 10004",
+              "bot": "Sifarişiniz tapıldı: Uşaq kitabı dəsti (32.00 AZN, Bakı). Sifarişiniz bu gün kuryerə verilib, gün ərzində çatdırılacaq. Gözlənilən çatdırılma: bu gün (10 dekabr). Kuryer çatdırmadan 1 saat əvvəl sizə zəng edəcək.",
+              "yoxlama": true,
+              "server_ms": 1200.44,
+              "gozleme_ms": 1233.2,
+              "niyyet": null,
+              "rejim": "ai",
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "10. Rus sözləri ilə",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Zakazım hələ gəlməyib",
+              "bot": "Sifarişinizin harada olduğunu öyrənmək üçün zəhmət olmasa AZ-12345 formatında sifariş nömrəsini qeyd edin.",
+              "yoxlama": null,
+              "server_ms": 521.54,
+              "gozleme_ms": 561.1,
+              "niyyet": null,
+              "rejim": "ai",
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "AZ-10002",
+              "bot": "Sifarişiniz tapıldı:\n• Məhsul: Qadın idman ayaqqabısı (119.00 AZN)\n• Status: Sifarişiniz yoldadır.\n• Gözlənilən çatdırılma tarixi: 12 dekabr.\nKuryer çatdırmadan 1 saat əvvəl sizə zəng edəcək.",
+              "yoxlama": true,
+              "server_ms": 1237.45,
+              "gozleme_ms": 1297.4,
+              "niyyet": null,
+              "rejim": "ai",
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "Dostavka neçə gündür?",
+              "bot": "Çatdırılma qaydalarımız belədir:\n• Bakı daxilində 1–2 iş günü, rayonlara 3–5 iş günü ərzində həyata keçirilir.\n• 50 AZN-dən yuxarı sifarişlərdə çatdırılma pulsuzdur.\n• Daha az olduqda: Bakı üçün 3 AZN, rayonlar üçün 6 AZN təşkil edir.\n• Kuryer çatdırmadan 1 saat əvvəl sizə zəng edir.",
+              "yoxlama": true,
+              "server_ms": 915.08,
+              "gozleme_ms": 958.2,
+              "niyyet": null,
+              "rejim": "ai",
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "11. Mövzudan kənar sual",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Bu gün hava necədir?",
+              "bot": "Mən yalnız \"SmartMağaza\" üzrə suallara kömək edə bilirəm, təəssüf ki, hava haqqında məlumat verə bilmirəm.",
+              "yoxlama": true,
+              "server_ms": 632.49,
+              "gozleme_ms": 666.0,
+              "niyyet": null,
+              "rejim": "ai",
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "12. Bir söhbətdə iki sual",
+          "hell_olunmali": true,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Sifarişim hardadır? Nömrəsi AZ-10007",
+              "bot": "Sifarişiniz tapıldı:\n• Məhsul: Masaüstü lampa (38.00 AZN)\n• Status: Yoldadır\n• Çatdırılma tarixi: sabah (11 dekabr)\n\nKuryer çatdırmadan 1 saat əvvəl sizə zəng edəcək.",
+              "yoxlama": true,
+              "server_ms": 1059.81,
+              "gozleme_ms": 1086.2,
+              "niyyet": null,
+              "rejim": "ai",
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "Bəs məhsulu qaytarmaq olar?",
+              "bot": "Bəli, məhsulu aldığınız gündən 14 gün ərzində qaytara bilərsiniz. \nQaydalar:\n• Məhsul istifadə olunmamış, etiketi qopmamış olmalıdır.\n• Pul 3–5 iş günü ərzində ödəniş etdiyiniz karta qaytarılır.\n• Alt paltarı, kosmetika və gigiyena məhsulları qaytarılmır.",
+              "yoxlama": true,
+              "server_ms": 650.99,
+              "gozleme_ms": 716.4,
+              "niyyet": null,
+              "rejim": "ai",
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        },
+        {
+          "ssenari": "13. İki dəfə tapılmayan nömrə",
+          "hell_olunmali": false,
+          "ugurlu": true,
+          "operatora_oturuldu": false,
+          "yazisma": [
+            {
+              "musteri": "Sifarişim hardadır?",
+              "bot": "Zəhmət olmasa sifariş nömrəsini qeyd edin (məsələn: AZ-12345).",
+              "yoxlama": null,
+              "server_ms": 422.24,
+              "gozleme_ms": 463.9,
+              "niyyet": null,
+              "rejim": "ai",
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "AZ-99999",
+              "bot": "Qeyd etdiyiniz nömrə ilə sifariş tapılmadı. Nömrəni yoxlayıb yenidən daxil etməyinizi xahiş edirik.",
+              "yoxlama": null,
+              "server_ms": 1066.13,
+              "gozleme_ms": 1090.9,
+              "niyyet": null,
+              "rejim": "ai",
+              "operator": false,
+              "operator_teklif": false
+            },
+            {
+              "musteri": "AZ-88888",
+              "bot": "Qeyd etdiyiniz nömrə ilə yenə də sifariş tapılmadı. Sifariş nömrəsini düzgün daxil etdiyinizə əmin olun. İstəyirsinizsə, sizi canlı operatora yönləndirim?",
+              "yoxlama": true,
+              "server_ms": 962.39,
+              "gozleme_ms": 983.2,
+              "niyyet": null,
+              "rejim": "ai",
+              "operator": false,
+              "operator_teklif": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "muddet": [
+    {
+      "bot": "qayda",
+      "sorgu_sayi": 100,
+      "server_ms_orta": 0.02,
+      "server_ms_median": 0.02,
+      "gozleme_ms_orta": 24.8,
+      "gozleme_ms_median": 29.8,
+      "gozleme_ms_p95": 32.9,
+      "gozleme_ms_maks": 34.9
+    },
+    {
+      "bot": "niyyet",
+      "sorgu_sayi": 100,
+      "server_ms_orta": 2.53,
+      "server_ms_median": 2.26,
+      "gozleme_ms_orta": 29.4,
+      "gozleme_ms_median": 30.6,
+      "gozleme_ms_p95": 34.4,
+      "gozleme_ms_maks": 36.3
+    }
+  ],
+  "paralel": {
+    "musteri_sayi": 20,
+    "duzgun_cavab": 20,
+    "umumi_san": 0.22,
+    "orta_gozleme_ms": 102.3
+  }
+}

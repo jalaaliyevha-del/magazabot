@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MağazaBot — onlayn mağaza üçün 3 növ köməkçi</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='magazabot.css') }}">
+</head>
+<body>
+
+<!-- İkonlar (bir dəfə təyin olunur, hər yerdə istifadə edilir) -->
+<svg width="0" height="0" style="position:absolute">
+  <!-- Qaydaya əsaslanan: qərar ağacı -->
+  <symbol id="i-qayda" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="9" y="2.5" width="6" height="5" rx="1.2"/><rect x="2.5" y="16.5" width="6" height="5" rx="1.2"/>
+    <rect x="15.5" y="16.5" width="6" height="5" rx="1.2"/><path d="M12 7.5v4M5.5 16.5v-2.5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v2.5"/>
+  </symbol>
+  <!-- Niyyətə əsaslanan: hədəf -->
+  <symbol id="i-niyyet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>
+  </symbol>
+  <!-- Generativ: parıltı -->
+  <symbol id="i-generativ" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M10 2.5l1.9 5.1a3 3 0 0 0 1.8 1.8l5.1 1.9-5.1 1.9a3 3 0 0 0-1.8 1.8L10 20.1l-1.9-5.1a3 3 0 0 0-1.8-1.8L1.2 11.3l5.1-1.9a3 3 0 0 0 1.8-1.8z"/>
+    <path d="M19 1.5l.8 2.1a1.3 1.3 0 0 0 .8.8l2.1.8-2.1.8a1.3 1.3 0 0 0-.8.8l-.8 2.1-.8-2.1a1.3 1.3 0 0 0-.8-.8l-2.1-.8 2.1-.8a1.3 1.3 0 0 0 .8-.8z"/>
+  </symbol>
+  <symbol id="i-operator" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4" height="6.5" rx="1.5"/><rect x="17.5" y="13" width="4" height="6.5" rx="1.5"/>
+    <path d="M19.5 19.5c0 1.5-1.5 2.5-4 2.5h-2"/>
+  </symbol>
+  <symbol id="i-bagla" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-yeni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></symbol>
+  <symbol id="i-gonder" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4l17.5-7.5a1 1 0 0 0 0-1.8L3.4 3.6a1 1 0 0 0-1.4 1.1L4 11l9 1-9 1-2 6.3a1 1 0 0 0 1.4 1.1z"/></symbol>
+</svg>
+
+<header class="ust">
+  <div class="ic ust-ic">
+    <div class="logo"><span class="logo-isare">M</span><span>Mağaza<b>Bot</b></span></div>
+    <div class="ust-qeyd">SmartMağaza · onlayn müştəri dəstəyi · <a href="/operator" target="_blank">Operator paneli ↗</a></div>
+  </div>
+</header>
+
+<main class="ic">
+  <section class="hero">
+    <h1>Sifariş suallarınız üçün <span>3 fərqli chatbot</span></h1>
+    <p>Eyni mağaza bazası, üç fərqli texnologiya. Sağ aşağı küncdəki düymələrdən birini seçin və ya aşağıdakı kartlardan söhbətə başlayın.</p>
+    <div class="legenda">
+      <span><i class="nisan qayda"><svg><use href="#i-qayda"/></svg></i> Qaydaya əsaslanan</span>
+      <span><i class="nisan niyyet"><svg><use href="#i-niyyet"/></svg></i> Niyyətə əsaslanan</span>
+      <span><i class="nisan generativ"><svg><use href="#i-generativ"/></svg></i> Generativ</span>
+    </div>
+  </section>
+
+  <section class="kartlar">
+    <article class="kart qayda">
+      <div class="kart-ikon"><svg><use href="#i-qayda"/></svg></div>
+      <h2>Qaydaya əsaslanan</h2>
+      <p class="alt">Rule-based · qərar ağacı</p>
+      <p>Menyu düymələri ilə işləyir. Hər addımda <b>ƏGƏR … ONDA …</b> qaydası: nömrə formatı yoxlanılır, 2 dəfə tapılmasa operator təklif olunur.</p>
+      <ul>
+        <li class="plus">Cavabları 100% proqnozlaşdırıla bilir</li>
+        <li class="plus">Sadə və ucuzdur</li>
+        <li class="minus">Sərbəst mətni başa düşmür — düymə seçmək lazımdır</li>
+      </ul>
+      <button class="kart-duyme" data-ac="qayda">Söhbətə başla</button>
+    </article>
+
+    <article class="kart niyyet">
+      <div class="kart-ikon"><svg><use href="#i-niyyet"/></svg></div>
+      <h2>Niyyətə əsaslanan</h2>
+      <p class="alt">Intent-based · NLU</p>
+      <p>Yazdığınız cümlədən <b>niyyəti</b> (status, qaytarma, ödəniş…) və <b>varlığı</b> (sifariş nömrəsi) tanıyır, bazadan yoxlayıb hazır cavab verir.</p>
+      <ul>
+        <li class="plus">Sərbəst yazını, şəkilçiləri və yazı səhvlərini anlayır</li>
+        <li class="plus">"zakaz", "dostavka" kimi danışıq sözlərini tanıyır</li>
+        <li class="minus">Yalnız öyrədilmiş niyyətləri bilir</li>
+      </ul>
+      <button class="kart-duyme" data-ac="niyyet">Söhbətə başla</button>
+    </article>
+
+    <article class="kart generativ">
+      <div class="kart-ikon"><svg><use href="#i-generativ"/></svg></div>
+      <h2>Generativ</h2>
+      <p class="alt">LLM · Google Gemini</p>
+      <p>Böyük dil modeli cavabı <b>özü yaradır</b>, təbii danışır. Statusu isə uydurmur — mağazanın bazasına müraciət edən funksiyanı çağırır.</p>
+      <ul>
+        <li class="plus">İstənilən sualı təbii dildə anlayır</li>
+        <li class="plus">Kontekst saxlayır, izah edə bilir</li>
+        <li class="minus">İnternet və API açarı lazımdır, daha yavaşdır</li>
+      </ul>
+      <button class="kart-duyme" data-ac="generativ">Söhbətə başla</button>
+    </article>
+  </section>
+
+  <section class="muqayise">
+    <h2>Müqayisə</h2>
+    <div class="cedvel-qab">
+      <table>
+        <tr><th></th>
+          <th><i class="nisan qayda"><svg><use href="#i-qayda"/></svg></i> Qayda</th>
+          <th><i class="nisan niyyet"><svg><use href="#i-niyyet"/></svg></i> Niyyət</th>
+          <th><i class="nisan generativ"><svg><use href="#i-generativ"/></svg></i> Generativ</th></tr>
+        <tr><td>Necə anlayır</td><td>Düymə / gözlənilən cavab</td><td>Açar sözlər + oxşarlıq</td><td>Dil modeli (LLM)</td></tr>
+        <tr><td>Sərbəst mətn</td><td class="yox">Xeyr</td><td class="orta">Qismən</td><td class="var">Bəli</td></tr>
+        <tr><td>Yazı səhvi ("sifarisim hardadi")</td><td class="yox">Xeyr</td><td class="var">Bəli</td><td class="var">Bəli</td></tr>
+        <tr><td>Cavab necə yaranır</td><td>Hazır mətn</td><td>Hazır şablon</td><td>Model özü yazır</td></tr>
+        <tr><td>Məlumatın mənbəyi</td><td colspan="3" class="birlesik">Hər üçündə eyni: <code>magaza.db</code> (SQLite) və mağaza qaydaları</td></tr>
+        <tr><td>İnternet / API</td><td class="var">Lazım deyil</td><td class="var">Lazım deyil</td><td class="orta">Lazımdır</td></tr>
+        <tr><td>Operatora ötürmə</td><td>Düymə / 2 uğursuz cəhd</td><td>Niyyət, narazılıq, 2 uğursuz cəhd</td><td>Model özü qərar verir</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <footer class="alt-qeyd">Tədris layihəsi: "AI Smart Customer Support" (UNEC MBA). SmartMağaza uydurulmuş mağazadır, sifarişlər sınaq üçün yaradılıb.</footer>
+</main>
+
+<!-- Sağ aşağı küncdəki 3 düymə -->
+<div class="bot-duymeler">
+  <button class="bot-duyme qayda" data-ac="qayda" aria-label="Qaydaya əsaslanan chatbot">
+    <svg><use href="#i-qayda"/></svg><span class="ipucu">Qaydaya əsaslanan</span>
+  </button>
+  <button class="bot-duyme niyyet" data-ac="niyyet" aria-label="Niyyətə əsaslanan chatbot">
+    <svg><use href="#i-niyyet"/></svg><span class="ipucu">Niyyətə əsaslanan</span>
+  </button>
+  <button class="bot-duyme generativ" data-ac="generativ" aria-label="Generativ chatbot">
+    <svg><use href="#i-generativ"/></svg><span class="ipucu">Generativ (AI)</span>
+  </button>
+</div>
+
+<div class="perde" id="perde"></div>
+
+<!-- Chat pəncərələri -->
+{% for bot, ad, alt, yer in [
+  ('qayda', 'Qaydaya əsaslanan bot', 'Düymələri seçin', 'Düymə seçin və ya nömrə yazın...'),
+  ('niyyet', 'Niyyətə əsaslanan bot', 'Niyyəti və sifariş nömrəsini tanıyır', 'Sualınızı sərbəst yazın...'),
+  ('generativ', 'Generativ AI bot', 'Gemini' if ai_aktiv else 'API açarı yoxdur — sadə rejim', 'İstədiyiniz kimi yazın...'),
+] %}
+<div class="chat {{ bot }}" id="chat-{{ bot }}" role="dialog" aria-label="{{ ad }}" hidden>
+  <div class="chat-bas">
+    <div class="chat-ikon"><svg><use href="#i-{{ bot }}"/></svg></div>
+    <div class="chat-ad"><b>{{ ad }}</b><small class="chat-alt">{{ alt }}</small></div>
+    <button class="ikon-duyme op-duyme" title="Canlı operatorla danış"><svg><use href="#i-operator"/></svg></button>
+    <button class="ikon-duyme yeni" title="Yeni söhbət"><svg><use href="#i-yeni"/></svg></button>
+    <button class="ikon-duyme bagla" title="Bağla"><svg><use href="#i-bagla"/></svg></button>
+  </div>
+  <div class="op-zolaq" hidden><span class="op-metn"></span><button type="button" class="op-bitir">Söhbəti bitir</button></div>
+  <div class="mesajlar"></div>
+  <form class="chat-forma">
+    <input placeholder="{{ yer }}" autocomplete="off" maxlength="500">
+    <button class="gonder" aria-label="Göndər"><svg><use href="#i-gonder"/></svg></button>
+  </form>
+</div>
+{% endfor %}
+
+<script src="{{ url_for('static', filename='magazabot.js') }}"></script>
+</body>
+</html>

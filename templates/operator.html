@@ -1,0 +1,196 @@
+﻿<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MağazaBot — Operator paneli</title>
+  <style>
+    :root { --fon: #f5f6fa; --metn: #111827; --zeif: #6b7280; --xett: #e5e7eb; --ag: #fff; --yasil: #16a34a;
+            --qayda: #2563eb; --niyyet: #ea580c; --generativ: #7c3aed; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body { background: var(--fon); color: var(--metn); font-family: "Segoe UI", system-ui, sans-serif; display: flex; flex-direction: column; }
+    header { background: var(--ag); border-bottom: 1px solid var(--xett); display: flex; align-items: center; gap: 14px; padding: 0 18px; height: 60px; flex: none; }
+    .logo { font-weight: 700; font-size: 18px; flex: 1; }
+    .logo span { color: var(--yasil); }
+    header label { font-size: 13px; color: var(--zeif); display: flex; align-items: center; gap: 8px; }
+    header input { height: 34px; border: 1px solid var(--xett); border-radius: 8px; padding: 0 10px; font: inherit; width: 140px; }
+    header a { color: var(--qayda); font-weight: 600; font-size: 14px; text-decoration: none; }
+    .esas { flex: 1; display: grid; grid-template-columns: 330px 1fr; min-height: 0; }
+    aside { background: var(--ag); border-right: 1px solid var(--xett); overflow-y: auto; }
+    aside h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--zeif); margin: 16px 16px 8px; }
+    .bos { color: var(--zeif); font-size: 14px; padding: 8px 16px; }
+    .bilet { display: block; width: 100%; text-align: left; border: 0; background: none; font: inherit; padding: 12px 16px; border-bottom: 1px solid #f1f2f5; cursor: pointer; }
+    .bilet:hover { background: #f8fafc; }
+    .bilet.secili { background: #eef4ff; }
+    .bilet-ust { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .noqte { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+    .noqte.qayda { background: var(--qayda); } .noqte.niyyet { background: var(--niyyet); } .noqte.generativ { background: var(--generativ); }
+    .bilet b { font-size: 14px; flex: 1; }
+    .status { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .status.gozleyir { background: #fef3c7; color: #92400e; }
+    .status.aktiv { background: #dcfce7; color: #166534; }
+    .status.bitib { background: #f1f2f5; color: var(--zeif); }
+    .say { background: #ef4444; color: #fff; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 7px; }
+    .son { font-size: 13px; color: var(--zeif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    main { display: flex; flex-direction: column; min-height: 0; }
+    .bos-ekran { margin: auto; text-align: center; color: var(--zeif); padding: 20px; }
+    .bos-ekran div { font-size: 44px; }
+    .sohbet-bas { background: var(--ag); border-bottom: 1px solid var(--xett); padding: 12px 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .sohbet-bas h3 { margin: 0; font-size: 16px; flex: 1; }
+    .sohbet-bas small { display: block; color: var(--zeif); font-weight: 400; font-size: 13px; }
+    .d { border: 0; border-radius: 9px; padding: 8px 14px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .d.qebul { background: var(--yasil); color: #fff; }
+    .d.bitir { background: #fee2e2; color: #b91c1c; }
+    .axin { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .kontekst { background: #f1f3f7; border: 1px dashed #cbd2dc; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .kontekst > span { font-size: 12px; font-weight: 700; color: var(--zeif); text-transform: uppercase; letter-spacing: .04em; }
+    .m { max-width: 75%; padding: 8px 12px; border-radius: 12px; font-size: 14px; white-space: pre-wrap; word-wrap: break-word; }
+    .m small { display: block; font-size: 11.5px; font-weight: 700; opacity: .7; margin-bottom: 2px; }
+    .m.musteri { align-self: flex-start; background: var(--ag); border: 1px solid var(--xett); }
+    .m.bot { align-self: flex-start; background: #e8ecf3; color: #374151; }
+    .m.operator { align-self: flex-end; background: var(--yasil); color: #fff; }
+    .kontekst .m { font-size: 13px; }
+    .kontekst .m.musteri { align-self: flex-end; }
+    .sis { align-self: center; font-size: 12px; color: var(--zeif); background: #eceff3; padding: 3px 10px; border-radius: 999px; }
+    .hazir { display: flex; gap: 6px; flex-wrap: wrap; padding: 8px 18px 0; background: var(--ag); border-top: 1px solid var(--xett); }
+    .hazir button { border: 1px solid var(--xett); background: #fafbfc; border-radius: 999px; padding: 5px 11px; font: inherit; font-size: 12.5px; cursor: pointer; }
+    .hazir button:hover { border-color: var(--yasil); color: var(--yasil); }
+    form { display: flex; gap: 8px; padding: 10px 18px 14px; background: var(--ag); }
+    form input { flex: 1; height: 42px; border: 1.5px solid var(--xett); border-radius: 10px; padding: 0 12px; font: inherit; outline: none; }
+    form input:focus { border-color: var(--yasil); }
+    form button { background: var(--yasil); color: #fff; border: 0; border-radius: 10px; padding: 0 18px; font: inherit; font-weight: 600; cursor: pointer; }
+    form input:disabled, form button:disabled { opacity: .5; cursor: not-allowed; }
+    [hidden] { display: none !important; }
+    @media (max-width: 760px) {
+      .esas { grid-template-columns: 1fr; grid-template-rows: 220px 1fr; }
+      aside { border-right: 0; border-bottom: 1px solid var(--xett); }
+      header label span { display: none; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">Mağaza<span>Bot</span> · Operator paneli</div>
+  <label><span>Adınız:</span><input id="ad" value="Operator Aysel" maxlength="40"></label>
+  <a href="/" target="_blank">Sayt ↗</a>
+</header>
+
+<div class="esas">
+  <aside>
+    <h2>Müraciətlər</h2>
+    <div id="siyahi"><div class="bos">Hələ müraciət yoxdur. Chatbotda "operator" düyməsini basın.</div></div>
+  </aside>
+  <main>
+    <div class="bos-ekran" id="bos"><div>🎧</div>Soldan müraciət seçin</div>
+    <div class="sohbet-bas" id="bas" hidden>
+      <h3 id="basliq"></h3>
+      <button class="d qebul" id="qebul">Qəbul et</button>
+      <button class="d bitir" id="bitir">Söhbəti bitir</button>
+    </div>
+    <div class="axin" id="axin" hidden></div>
+    <div class="hazir" id="hazir" hidden>
+      <button>Salam! Sizə necə kömək edə bilərəm?</button>
+      <button>Bir dəqiqə, məlumatları yoxlayıram.</button>
+      <button>Rəsmi müraciət üçün FİN kodunuzla filiala yaxınlaşa bilərsiniz.</button>
+      <button>Başqa sualınız varmı?</button>
+    </div>
+    <form id="forma" hidden><input id="metn" placeholder="Müştəriyə cavab yazın..." autocomplete="off" maxlength="1000"><button>Göndər</button></form>
+  </main>
+</div>
+
+<script>
+  const STATUS = { gozleyir: "Gözləyir", aktiv: "Aktiv", bitib: "Bitib" };
+  const KIM = { musteri: "Müştəri", bot: "Bot", operator: "Operator" };
+  let secili = null, sonSay = -1;
+  const $ = (id) => document.getElementById(id);
+  const adInput = $("ad");
+  try { adInput.value = localStorage.getItem("op-ad") || adInput.value; } catch {}
+  adInput.addEventListener("change", () => { try { localStorage.setItem("op-ad", adInput.value); } catch {} });
+
+  const post = (url, d) => fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) }).then((r) => r.json());
+  const saat = (t) => new Date(t * 1000).toLocaleTimeString("az-AZ", { hour: "2-digit", minute: "2-digit" });
+
+  function el(teq, sinif, metn) { const e = document.createElement(teq); if (sinif) e.className = sinif; if (metn != null) e.textContent = metn; return e; }
+
+  async function siyahiYenile() {
+    let s;
+    try { s = await fetch("/api/operator/siyahi").then((r) => r.json()); } catch { return; }
+    const qab = $("siyahi");
+    qab.innerHTML = "";
+    if (!s.length) qab.append(el("div", "bos", 'Hələ müraciət yoxdur. Chatbotda "operator" düyməsini basın.'));
+    for (const m of s) {
+      const b = el("button", "bilet" + (m.id === secili ? " secili" : ""));
+      const ust = el("div", "bilet-ust");
+      ust.append(el("span", "noqte " + m.bot), el("b", null, `№${m.id} · ${m.bot_adi} bot`));
+      if (m.oxunmamis && m.id !== secili) ust.append(el("span", "say", m.oxunmamis));
+      ust.append(el("span", "status " + m.status, STATUS[m.status]));
+      b.append(ust, el("div", "son", `${saat(m.yenilenib)} · ${m.son}`));
+      b.addEventListener("click", () => sec(m.id));
+      qab.append(b);
+    }
+    const gozleyen = s.filter((m) => m.status === "gozleyir").length;
+    document.title = (gozleyen ? `(${gozleyen}) ` : "") + "MağazaBot — Operator paneli";
+  }
+
+  function sec(id) {
+    secili = id; sonSay = -1;
+    $("bos").hidden = true;
+    ["bas", "axin", "hazir", "forma"].forEach((x) => ($(x).hidden = false));
+    muracietYenile(); siyahiYenile();
+  }
+
+  async function muracietYenile() {
+    if (!secili) return;
+    let m;
+    try { m = await fetch("/api/operator/muraciet?id=" + secili).then((r) => r.json()); } catch { return; }
+    if (m.xeta) return;
+    const h = $("basliq");
+    h.textContent = `Müraciət №${m.id} · ${m.bot_adi} bot`;
+    h.append(el("small", null, `${STATUS[m.status]}${m.operator ? " · " + m.operator : ""} · açılıb ${saat(m.yaradilib)}`));
+    $("qebul").hidden = m.status !== "gozleyir";
+    $("bitir").hidden = m.status === "bitib";
+    const bitib = m.status === "bitib";
+    $("metn").disabled = bitib; $("forma").querySelector("button").disabled = bitib;
+    $("hazir").hidden = bitib;
+
+    if (m.mesajlar.length === sonSay) return;
+    sonSay = m.mesajlar.length;
+    const axin = $("axin");
+    axin.innerHTML = "";
+    if (m.tarixce.length) {
+      const k = el("div", "kontekst");
+      k.append(el("span", null, "Botla əvvəlki söhbət (kontekst)"));
+      for (const x of m.tarixce) {
+        const d = el("div", "m " + x.kim); d.append(el("small", null, KIM[x.kim] || x.kim), document.createTextNode(x.metn)); k.append(d);
+      }
+      axin.append(k);
+    }
+    for (const x of m.mesajlar) {
+      if (x.kim === "sistem") { axin.append(el("div", "sis", `${saat(x.vaxt)} · ${x.metn}`)); continue; }
+      const d = el("div", "m " + x.kim);
+      d.append(el("small", null, `${x.kim === "operator" ? m.operator || "Operator" : "Müştəri"} · ${saat(x.vaxt)}`), document.createTextNode(x.metn));
+      axin.append(d);
+    }
+    axin.scrollTop = axin.scrollHeight;
+  }
+
+  async function cavabYaz(metn) {
+    metn = metn.trim();
+    if (!metn || !secili) return;
+    await post("/api/operator/cavab", { id: secili, metn, ad: adInput.value });
+    muracietYenile(); siyahiYenile();
+  }
+
+  $("forma").addEventListener("submit", (e) => { e.preventDefault(); const i = $("metn"); cavabYaz(i.value); i.value = ""; i.focus(); });
+  $("hazir").addEventListener("click", (e) => { if (e.target.tagName === "BUTTON") cavabYaz(e.target.textContent); });
+  $("qebul").addEventListener("click", async () => { await post("/api/operator/qebul", { id: secili, ad: adInput.value }); muracietYenile(); siyahiYenile(); $("metn").focus(); });
+  $("bitir").addEventListener("click", async () => { await post("/api/operator/bitir", { id: secili }); muracietYenile(); siyahiYenile(); });
+
+  siyahiYenile();
+  const secParam = Number(new URLSearchParams(location.search).get("sec"));
+  if (secParam) sec(secParam);
+  setInterval(() => { siyahiYenile(); muracietYenile(); }, 1500);
+</script>
+</body>
+</html>
